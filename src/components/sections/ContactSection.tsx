@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from "lucide-react";
+import emailjs from "emailjs-com";
 
 const participationOptions = [
   "Join a learning opportunity",
@@ -16,6 +17,8 @@ const ContactSection = () => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
   const { ref: contentRef, isVisible: contentVisible } = useScrollReveal({ threshold: 0.05 });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -28,12 +31,34 @@ const ContactSection = () => {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+    setSubmissionError(null);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Simulate form submission
-    setTimeout(() => setSubmitted(true), 500);
+    setIsSubmitting(true);
+    setSubmissionError(null);
+
+    try {
+      const { VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY } = import.meta.env;
+      if (!VITE_EMAILJS_SERVICE_ID || !VITE_EMAILJS_TEMPLATE_ID || !VITE_EMAILJS_PUBLIC_KEY) {
+        throw new Error("Contact form email settings are unavailable.");
+      }
+
+      const response = await emailjs.send(
+        VITE_EMAILJS_SERVICE_ID,
+        VITE_EMAILJS_TEMPLATE_ID,
+        form,
+        VITE_EMAILJS_PUBLIC_KEY
+      );
+
+      if (response.status !== 200) throw new Error("The message could not be sent.");
+      setSubmitted(true);
+    } catch {
+      setSubmissionError("We couldn't send your message. Please try again or email hello@workforceglobal.co.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -160,9 +185,9 @@ const ContactSection = () => {
                   <CheckCircle2 size={32} className="text-gold" />
                 </div>
                 <h3 className="text-xl font-bold text-foreground font-manrope mb-3">
-                  Message Sent!
+                  Message sent
                 </h3>
-                <p className="text-muted-foreground text-sm max-w-xs" style={{ fontFamily: "'Inter', sans-serif" }}>
+                <p role="status" className="text-muted-foreground text-sm max-w-xs" style={{ fontFamily: "'Inter', sans-serif" }}>
                   Thank you for reaching out. Our team will get back to you within 24 hours.
                 </p>
               </div>
@@ -273,12 +298,19 @@ const ContactSection = () => {
                   />
                 </div>
 
+                {submissionError && (
+                  <p role="alert" className="text-sm text-destructive">
+                    {submissionError}
+                  </p>
+                )}
+
                 <button
                   type="submit"
-                  className="btn-primary w-full justify-center group"
+                  disabled={isSubmitting}
+                  className="btn-primary w-full justify-center group disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <span>Send Message</span>
-                  <Send size={15} className="group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform" />
+                  <span>{isSubmitting ? "Sending…" : "Send Message"}</span>
+                  {!isSubmitting && <Send size={15} className="group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform" />}
                 </button>
               </form>
             )}
