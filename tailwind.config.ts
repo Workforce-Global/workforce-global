@@ -58,9 +58,9 @@ export default {
         graphite: "#1A1A1A",
         "soft-white": "#F8F8F6",
         "warm-gray": "#A8A8A8",
-        gold: "#C6A15B",
-        "gold-hover": "#9E7B3D",
-        "gold-light": "#D4B57A",
+        gold: "rgb(var(--color-gold-rgb) / <alpha-value>)",
+        "gold-hover": "rgb(var(--color-gold-hover-rgb) / <alpha-value>)",
+        "gold-light": "rgb(var(--color-gold-light-rgb) / <alpha-value>)",
         "gold-dim": "rgba(198, 161, 91, 0.15)",
       },
       fontFamily: {

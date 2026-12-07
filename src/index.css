@@ -32,10 +32,13 @@
     --color-graphite: #1A1A1A;
     --color-soft-white: #F8F8F6;
     --color-warm-gray: #A8A8A8;
-    --color-gold: #C6A15B;
-    --color-gold-hover: #9E7B3D;
-    --color-gold-light: #D4B57A;
-    --color-gold-dim: rgba(198, 161, 91, 0.12);
+    --color-gold: #7A5B28;
+    --color-gold-rgb: 122 91 40;
+    --color-gold-hover: #5A421C;
+    --color-gold-hover-rgb: 90 66 28;
+    --color-gold-light: #7A5B28;
+    --color-gold-light-rgb: 122 91 40;
+    --color-gold-dim: rgba(122, 91, 40, 0.12);
 
     /* Spacing */
     --section-padding: 7rem 0;
@@ -62,6 +65,13 @@
     --border: 0 0% 18%;
     --input: 0 0% 18%;
     --ring: 38 47% 56%;
+    --color-gold: #C6A15B;
+    --color-gold-rgb: 198 161 91;
+    --color-gold-hover: #9E7B3D;
+    --color-gold-hover-rgb: 158 123 61;
+    --color-gold-light: #D4B57A;
+    --color-gold-light-rgb: 212 181 122;
+    --color-gold-dim: rgba(198, 161, 91, 0.12);
   }
 }
 
