@@ -47,7 +47,8 @@ const testimonials = [
 
 const TestimonialsSection = () => {
   const [current, setCurrent] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
   const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
 
   const next = useCallback(() => {
@@ -59,10 +60,10 @@ const TestimonialsSection = () => {
   }, []);
 
   useEffect(() => {
-    if (!autoPlay) return;
+    if (isHovered || isFocused) return;
     const timer = setInterval(next, 5000);
     return () => clearInterval(timer);
-  }, [autoPlay, next]);
+  }, [isHovered, isFocused, next]);
 
   return (
     <section id="testimonials" className="py-28 bg-card relative overflow-hidden">
@@ -83,8 +84,14 @@ const TestimonialsSection = () => {
         {/* Carousel */}
         <div
           className="relative max-w-3xl mx-auto"
-          onMouseEnter={() => setAutoPlay(false)}
-          onMouseLeave={() => setAutoPlay(true)}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          onFocusCapture={() => setIsFocused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setIsFocused(false);
+            }
+          }}
         >
           {/* Card */}
           <div className="testimonial-card relative overflow-hidden">
