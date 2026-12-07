@@ -19,10 +19,11 @@ import SectionGuard from "../components/SectionGuard";
 const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <SectionGuard section="header">
         <Navigation />
       </SectionGuard>
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <SectionGuard section="hero">
           <HeroSection />
         </SectionGuard>

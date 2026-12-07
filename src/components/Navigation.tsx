@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Menu, X, ChevronDown, Moon, Sun, Monitor } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -27,6 +27,8 @@ const Navigation = () => {
   const [mobileLearnOpen, setMobileLearnOpen] = useState(false);
   const [progress, setProgress] = useState(0);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const desktopLearnButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const { theme, setTheme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
@@ -67,7 +69,9 @@ const Navigation = () => {
   };
 
   const scrollToSection = (href: string) => {
+    if (menuOpen) mobileMenuButtonRef.current?.focus();
     setMenuOpen(false);
+    setMobileLearnOpen(false);
     setActiveDropdown(null);
     // External route (starts with /)
     if (href.startsWith("/")) {
@@ -98,6 +102,18 @@ const Navigation = () => {
       />
 
       <header
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            setActiveDropdown(null);
+            setMobileLearnOpen(false);
+            if (menuOpen) {
+              setMenuOpen(false);
+              mobileMenuButtonRef.current?.focus();
+            } else {
+              desktopLearnButtonRef.current?.focus();
+            }
+          }
+        }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
           ? "bg-background/95 backdrop-blur-xl border-b border-white/5 shadow-premium-md py-2"
           : "bg-transparent py-3"
@@ -130,8 +146,13 @@ const Navigation = () => {
                   onMouseLeave={() => setActiveDropdown(null)}
                 >
                   <button
-                    onClick={() => scrollToSection(item.href)}
+                    ref={item.sub ? desktopLearnButtonRef : undefined}
+                    onClick={() => item.sub
+                      ? setActiveDropdown((active) => active === item.label ? null : item.label)
+                      : scrollToSection(item.href)}
                     className="nav-link-premium flex items-center gap-1"
+                    aria-expanded={item.sub ? activeDropdown === item.label : undefined}
+                    aria-controls={item.sub ? "desktop-learn-links" : undefined}
                   >
                     {item.label}
                     {item.sub && (
@@ -142,7 +163,7 @@ const Navigation = () => {
                     )}
                   </button>
                   {item.sub && activeDropdown === item.label && (
-                    <div className="absolute top-full left-0 mt-3 w-52 glass-panel rounded-2xl py-2 shadow-premium-lg border border-white/8">
+                    <div id="desktop-learn-links" className="absolute top-full left-0 mt-3 w-52 glass-panel rounded-2xl py-2 shadow-premium-lg border border-white/8">
                       {item.sub.map((subItem) => (
                         <button
                           key={subItem.href}
@@ -182,9 +203,12 @@ const Navigation = () => {
 
             {/* Mobile hamburger */}
             <button
-              className="lg:hidden p-2 text-muted-foreground hover:text-foreground transition-colors"
+              ref={mobileMenuButtonRef}
+              className="lg:hidden w-11 h-11 inline-flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
               onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle menu"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation-menu"
             >
               {menuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -193,7 +217,9 @@ const Navigation = () => {
 
         {/* Mobile Menu */}
         <div
-          className={`lg:hidden overflow-hidden bg-background/95 backdrop-blur-xl transition-all duration-400 ${menuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
+          id="mobile-navigation-menu"
+          aria-hidden={!menuOpen}
+          className={`lg:hidden overflow-hidden bg-background/95 backdrop-blur-xl transition-all duration-400 ${menuOpen ? "visible max-h-screen opacity-100" : "invisible max-h-0 opacity-0"
             }`}
         >
           <div className="px-6 py-6 space-y-1 border-t border-border/60">
@@ -209,8 +235,8 @@ const Navigation = () => {
                   {item.label}
                   {item.sub && <ChevronDown size={16} className={`transition-transform ${mobileLearnOpen ? "rotate-180" : ""}`} />}
                 </button>
-                {item.sub && mobileLearnOpen && (
-                  <div id="mobile-learn-links" className="border-b border-border/50 py-1 pl-4">
+                {item.sub && (
+                  <div id="mobile-learn-links" hidden={!mobileLearnOpen} className="border-b border-border/50 py-1 pl-4">
                     {item.sub.map((subItem) => (
                       <button
                         key={subItem.href}
