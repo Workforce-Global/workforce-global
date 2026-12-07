@@ -63,7 +63,7 @@ const TechnologiesSection = () => {
               className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
                 activeCategory === cat
                   ? "bg-gold text-jet"
-                  : "bg-card border border-white/8 text-muted-foreground hover:border-gold/30 hover:text-foreground"
+                  : "bg-card border border-border/80 text-muted-foreground hover:border-gold/30 hover:text-foreground"
               }`}
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             >

@@ -122,7 +122,7 @@ const AboutSection = () => {
             {values.map(({ icon: Icon, label }, i) => (
               <div
                 key={label}
-                className={`flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-white/10 bg-card hover:border-gold/30 hover:bg-gold/5 transition-all duration-300 cursor-default ${
+                className={`flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-border bg-card hover:border-gold/30 hover:bg-gold/5 transition-all duration-300 cursor-default ${
                   valuesVisible ? "reveal visible" : "reveal"
                 }`}
                 style={{ transitionDelay: `${i * 80}ms` }}

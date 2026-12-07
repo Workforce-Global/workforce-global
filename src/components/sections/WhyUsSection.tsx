@@ -75,7 +75,7 @@ const WhyUsSection = () => {
         </div>
 
         {/* Stats bar */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/5 rounded-3xl overflow-hidden mb-20">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-border/60 rounded-3xl overflow-hidden mb-20">
           {stats.map((stat) => (
             <div key={stat.label} className="bg-card">
               <CounterStat {...stat} />
@@ -91,7 +91,7 @@ const WhyUsSection = () => {
           {values.map((v, i) => (
             <div
               key={v}
-              className={`flex items-start gap-3 py-4 border-b border-white/5 ${
+              className={`flex items-start gap-3 py-4 border-b border-border/60 ${
                 valuesVisible ? "reveal visible" : "reveal"
               }`}
               style={{ transitionDelay: `${i * 60}ms` }}

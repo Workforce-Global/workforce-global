@@ -167,7 +167,7 @@ const ContactSection = () => {
                   <a
                     key={platform}
                     href="#"
-                    className="px-4 py-2 rounded-full text-xs border border-white/10 text-muted-foreground hover:border-gold/30 hover:text-gold transition-all duration-300"
+                    className="px-4 py-2 rounded-full text-xs border border-border text-muted-foreground hover:border-gold/30 hover:text-gold transition-all duration-300"
                     style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                   >
                     {platform}
@@ -267,11 +267,10 @@ const ContactSection = () => {
                     value={form.service}
                     onChange={handleChange}
                     className="input-premium appearance-none cursor-pointer"
-                    style={{ background: "rgba(255,255,255,0.04)" }}
                   >
-                    <option value="" style={{ background: "#1A1A1A" }}>Select an option...</option>
+                    <option value="">Select an option...</option>
                     {participationOptions.map((s) => (
-                      <option key={s} value={s} style={{ background: "#1A1A1A" }}>
+                      <option key={s} value={s}>
                         {s}
                       </option>
                     ))}

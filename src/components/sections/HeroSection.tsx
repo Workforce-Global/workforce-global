@@ -95,7 +95,7 @@ const HeroSection = () => {
         <div className="w-10 h-10 rounded-full border border-gold/20 bg-gold/5" />
       </div>
       <div className="absolute bottom-48 right-12 lg:right-20 z-10 animate-float opacity-30 hidden lg:block">
-        <div className="w-14 h-14 rounded-2xl border border-white/10 bg-white/3 rotate-12" />
+        <div className="w-14 h-14 rounded-2xl border border-foreground/10 bg-foreground/5 rotate-12" />
       </div>
       <div className="absolute top-1/3 left-8 lg:left-16 z-10 animate-float-delayed opacity-25 hidden lg:block">
         <div className="w-24 h-24 rounded-3xl border border-gold/15 bg-transparent rotate-6" />

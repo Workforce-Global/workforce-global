@@ -138,7 +138,7 @@ const ServicesSection = () => {
                     return (
                       <div
                         key={item}
-                        className="flex items-center gap-2 p-2.5 rounded-xl bg-background/50 border border-white/5 group-hover:border-gold/15 transition-colors"
+                        className="flex items-center gap-2 p-2.5 rounded-xl bg-background/50 border border-border/60 group-hover:border-gold/15 transition-colors"
                       >
                         <SubIcon size={12} className="text-gold/60 shrink-0" />
                         <span
@@ -153,7 +153,7 @@ const ServicesSection = () => {
                 </div>
 
                 {/* Learn more */}
-                <div className="mt-6 pt-5 border-t border-white/5">
+                <div className="mt-6 pt-5 border-t border-border/60">
                   <button
                     onClick={() => {
                       const contact = document.querySelector("#contact");

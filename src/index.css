@@ -110,6 +110,11 @@
   .dark :focus-visible {
     outline-color: var(--color-gold-light);
   }
+
+  .input-premium option {
+    background: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+  }
 }
 
 .skip-link {

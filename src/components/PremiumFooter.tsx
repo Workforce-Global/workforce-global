@@ -44,7 +44,7 @@ const PremiumFooter = () => {
   };
 
   return (
-    <footer className="bg-card border-t border-white/5">
+    <footer className="bg-card border-t border-border/60">
       {/* Main footer content */}
       <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-16">
         <div className="grid lg:grid-cols-5 gap-10">
@@ -121,7 +121,7 @@ const PremiumFooter = () => {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-white/5">
+      <div className="border-t border-border/60">
         <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p
             className="text-xs text-muted-foreground"

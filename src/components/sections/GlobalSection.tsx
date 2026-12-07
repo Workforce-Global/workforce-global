@@ -158,7 +158,7 @@ const GlobalSection = () => {
             {highlights.map(({ icon: Icon, label }) => (
               <div
                 key={label}
-                className="flex items-center gap-3 p-4 rounded-xl bg-background/60 border border-white/5"
+                className="flex items-center gap-3 p-4 rounded-xl bg-background/60 border border-border/60"
               >
                 <div className="service-icon-wrap !mb-0 !w-8 !h-8 shrink-0">
                   <Icon size={14} className="text-gold" />

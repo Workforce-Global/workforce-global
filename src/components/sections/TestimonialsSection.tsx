@@ -149,7 +149,7 @@ const TestimonialsSection = () => {
                   key={i}
                   onClick={() => setCurrent(i)}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
-                    i === current ? "w-8 bg-gold" : "w-2 bg-white/20 hover:bg-white/40"
+                    i === current ? "w-8 bg-gold" : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/50"
                   }`}
                   aria-label={`Go to testimonial ${i + 1}`}
                 />
@@ -160,14 +160,14 @@ const TestimonialsSection = () => {
             <div className="flex gap-3">
               <button
                 onClick={prev}
-                className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-muted-foreground hover:border-gold/30 hover:text-gold transition-all duration-300"
+                className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:border-gold/30 hover:text-gold transition-all duration-300"
                 aria-label="Previous testimonial"
               >
                 <ChevronLeft size={18} />
               </button>
               <button
                 onClick={next}
-                className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-muted-foreground hover:border-gold/30 hover:text-gold transition-all duration-300"
+                className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:border-gold/30 hover:text-gold transition-all duration-300"
                 aria-label="Next testimonial"
               >
                 <ChevronRight size={18} />

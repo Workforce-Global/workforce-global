@@ -94,7 +94,7 @@ const InnovationSection = () => {
           {programs.map(({ icon: Icon, title, description, badge, image }, i) => (
             <div
               key={title}
-              className={`group rounded-3xl overflow-hidden border border-white/6 bg-card hover:border-gold/20 transition-all duration-500 ${gridVisible ? "reveal visible" : "reveal"
+              className={`group rounded-3xl overflow-hidden border border-border/60 bg-card hover:border-gold/20 transition-all duration-500 ${gridVisible ? "reveal visible" : "reveal"
                 }`}
               style={{ transitionDelay: `${i * 80}ms` }}
             >

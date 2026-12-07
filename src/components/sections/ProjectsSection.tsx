@@ -92,7 +92,7 @@ const ProjectCard = ({
   return (
     <div
       ref={ref as React.RefObject<HTMLDivElement>}
-      className={`reveal ${isVisible ? "visible" : ""} grid lg:grid-cols-2 gap-0 rounded-3xl overflow-hidden border border-white/6`}
+      className={`reveal ${isVisible ? "visible" : ""} grid lg:grid-cols-2 gap-0 rounded-3xl overflow-hidden border border-border/60`}
       style={{ transitionDelay: `${index * 80}ms` }}
     >
       {/* Image — alternates sides */}
@@ -147,7 +147,7 @@ const ProjectCard = ({
             {project.tech.map((t) => (
               <span
                 key={t}
-                className="px-3 py-1 rounded-full text-xs border border-white/10 text-muted-foreground bg-background/50"
+                className="px-3 py-1 rounded-full text-xs border border-border text-muted-foreground bg-background/50"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 {t}
@@ -157,7 +157,7 @@ const ProjectCard = ({
         </div>
 
         {/* CTA */}
-        <div className="mt-6 pt-5 border-t border-white/5">
+        <div className="mt-6 pt-5 border-t border-border/60">
           <button
             onClick={() => {
               const contact = document.querySelector("#contact");

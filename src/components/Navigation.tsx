@@ -115,7 +115,7 @@ const Navigation = () => {
           }
         }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
-          ? "bg-background/95 backdrop-blur-xl border-b border-white/5 shadow-premium-md py-2"
+          ? "bg-background/95 backdrop-blur-xl border-b border-border/60 shadow-premium-md py-2"
           : "bg-transparent py-3"
           }`}
       >
@@ -163,12 +163,12 @@ const Navigation = () => {
                     )}
                   </button>
                   {item.sub && activeDropdown === item.label && (
-                    <div id="desktop-learn-links" className="absolute top-full left-0 mt-3 w-52 glass-panel rounded-2xl py-2 shadow-premium-lg border border-white/8">
+                    <div id="desktop-learn-links" className="absolute top-full left-0 mt-3 w-52 glass-panel rounded-2xl py-2 shadow-premium-lg border border-border/80">
                       {item.sub.map((subItem) => (
                         <button
                           key={subItem.href}
                           onClick={() => scrollToSection(subItem.href)}
-                          className="w-full text-left px-4 py-2.5 text-sm text-muted-foreground hover:text-gold hover:bg-white/5 transition-colors"
+                          className="w-full text-left px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/10 transition-colors"
                           style={{ fontFamily: "'Inter', sans-serif" }}
                         >
                           {subItem.label}
