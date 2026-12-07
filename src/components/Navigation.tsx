@@ -24,6 +24,7 @@ const navItems = [
 const Navigation = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileLearnOpen, setMobileLearnOpen] = useState(false);
   const [progress, setProgress] = useState(0);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const { theme, setTheme } = useTheme();
@@ -197,14 +198,31 @@ const Navigation = () => {
         >
           <div className="px-6 py-6 space-y-1 border-t border-border/60">
             {navItems.map((item) => (
-              <button
-                key={item.label}
-                onClick={() => scrollToSection(item.href)}
-                className="w-full text-left py-3 px-2 text-base text-foreground/80 hover:text-foreground hover:bg-accent/10 border-b border-border/50 transition-colors"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                {item.label}
-              </button>
+              <div key={item.label}>
+                <button
+                  onClick={() => item.sub ? setMobileLearnOpen((open) => !open) : scrollToSection(item.href)}
+                  className="w-full flex items-center justify-between text-left py-3 px-2 text-base text-foreground/80 hover:text-foreground hover:bg-accent/10 border-b border-border/50 transition-colors"
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  aria-expanded={item.sub ? mobileLearnOpen : undefined}
+                  aria-controls={item.sub ? "mobile-learn-links" : undefined}
+                >
+                  {item.label}
+                  {item.sub && <ChevronDown size={16} className={`transition-transform ${mobileLearnOpen ? "rotate-180" : ""}`} />}
+                </button>
+                {item.sub && mobileLearnOpen && (
+                  <div id="mobile-learn-links" className="border-b border-border/50 py-1 pl-4">
+                    {item.sub.map((subItem) => (
+                      <button
+                        key={subItem.href}
+                        onClick={() => scrollToSection(subItem.href)}
+                        className="w-full text-left rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/10 transition-colors"
+                      >
+                        {subItem.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
             <div className="pt-4 flex flex-col gap-3">
               <button
