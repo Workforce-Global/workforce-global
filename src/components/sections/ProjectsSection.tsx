@@ -158,7 +158,12 @@ const ProjectCard = ({
 
         {/* CTA */}
         <div className="mt-6 pt-5 border-t border-white/5">
-          <button className="flex items-center gap-2 text-sm text-gold hover:text-gold-light transition-colors"
+          <button
+            onClick={() => {
+              const contact = document.querySelector("#contact");
+              if (contact) contact.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="flex items-center gap-2 text-sm text-gold hover:text-gold-light transition-colors"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
             Join This Opportunity
             <ArrowUpRight size={15} />
