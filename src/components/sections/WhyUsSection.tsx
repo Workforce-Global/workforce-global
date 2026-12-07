@@ -1,6 +1,7 @@
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import { useCounter } from "../../hooks/useCounter";
 import { CheckCircle2 } from "lucide-react";
+import { scrollIntoViewWithMotionPreference } from "@/lib/utils";
 
 const stats = [
   { value: 50, suffix: "+", label: "Learning Opportunities" },
@@ -121,7 +122,7 @@ const WhyUsSection = () => {
           <button
             onClick={() => {
               const contact = document.querySelector("#contact");
-              if (contact) contact.scrollIntoView({ behavior: "smooth" });
+              scrollIntoViewWithMotionPreference(contact);
             }}
             className="btn-secondary mt-2"
           >

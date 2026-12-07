@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import { Star, ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { useReducedMotion } from "../../hooks/useReducedMotion";
 
 const testimonials = [
   {
@@ -49,6 +50,7 @@ const TestimonialsSection = () => {
   const [current, setCurrent] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
   const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
 
   const next = useCallback(() => {
@@ -60,10 +62,10 @@ const TestimonialsSection = () => {
   }, []);
 
   useEffect(() => {
-    if (isHovered || isFocused) return;
+    if (isHovered || isFocused || prefersReducedMotion) return;
     const timer = setInterval(next, 5000);
     return () => clearInterval(timer);
-  }, [isHovered, isFocused, next]);
+  }, [isHovered, isFocused, prefersReducedMotion, next]);
 
   return (
     <section id="testimonials" className="py-28 bg-card relative overflow-hidden">

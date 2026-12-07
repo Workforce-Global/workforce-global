@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Menu, X, ChevronDown, Moon, Sun, Monitor } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { useNavigate, useLocation } from "react-router-dom";
+import { scrollIntoViewWithMotionPreference } from "@/lib/utils";
 
 const navItems = [
   { label: "Home", href: "#hero" },
@@ -83,13 +84,13 @@ const Navigation = () => {
       navigate("/");
       setTimeout(() => {
         const el = document.querySelector(href);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
+        scrollIntoViewWithMotionPreference(el);
       }, 300);
       return;
     }
     const el = document.querySelector(href);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      scrollIntoViewWithMotionPreference(el);
     }
   };
 

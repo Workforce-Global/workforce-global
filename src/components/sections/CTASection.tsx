@@ -1,4 +1,5 @@
 import { useScrollReveal } from "../../hooks/useScrollReveal";
+import { scrollIntoViewWithMotionPreference } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
 
 const CTASection = () => {
@@ -49,7 +50,7 @@ const CTASection = () => {
             <button
               onClick={() => {
                 const contact = document.querySelector("#contact");
-                if (contact) contact.scrollIntoView({ behavior: "smooth" });
+                scrollIntoViewWithMotionPreference(contact);
               }}
               className="btn-primary group"
             >
@@ -59,7 +60,7 @@ const CTASection = () => {
             <button
               onClick={() => {
                 const process = document.querySelector("#process");
-                if (process) process.scrollIntoView({ behavior: "smooth" });
+                scrollIntoViewWithMotionPreference(process);
               }}
               className="btn-secondary"
             >

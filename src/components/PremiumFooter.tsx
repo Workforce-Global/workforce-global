@@ -1,4 +1,5 @@
 import { Github, Twitter, Linkedin, Instagram, ArrowUpRight } from "lucide-react";
+import { scrollIntoViewWithMotionPreference } from "@/lib/utils";
 
 
 const footerLinks = {
@@ -39,7 +40,7 @@ const PremiumFooter = () => {
   const scrollTo = (href: string) => {
     if (href.startsWith("#")) {
       const el = document.querySelector(href);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
+      scrollIntoViewWithMotionPreference(el);
     }
   };
 

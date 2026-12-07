@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
+import { scrollIntoViewWithMotionPreference } from "@/lib/utils";
 
 const HeroSection = () => {
   const headlineRef = useRef<HTMLHeadingElement>(null);
@@ -43,17 +44,17 @@ const HeroSection = () => {
 
   const scrollToNext = () => {
     const about = document.querySelector("#about");
-    if (about) about.scrollIntoView({ behavior: "smooth" });
+    scrollIntoViewWithMotionPreference(about);
   };
 
   const scrollToContact = () => {
     const contact = document.querySelector("#contact");
-    if (contact) contact.scrollIntoView({ behavior: "smooth" });
+    scrollIntoViewWithMotionPreference(contact);
   };
 
   const scrollToProjects = () => {
     const projects = document.querySelector("#projects");
-    if (projects) projects.scrollIntoView({ behavior: "smooth" });
+    scrollIntoViewWithMotionPreference(projects);
   };
 
   return (

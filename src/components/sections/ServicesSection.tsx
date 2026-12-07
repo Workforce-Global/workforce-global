@@ -4,6 +4,7 @@ import {
   Code2, ShoppingCart, Cpu, Lightbulb, ArrowUpRight, Search,
   Globe, Smartphone, Database, Cog, BarChart3, Users2, Zap
 } from "lucide-react";
+import { scrollIntoViewWithMotionPreference } from "@/lib/utils";
 
 const services = [
   {
@@ -157,7 +158,7 @@ const ServicesSection = () => {
                   <button
                     onClick={() => {
                       const contact = document.querySelector("#contact");
-                      if (contact) contact.scrollIntoView({ behavior: "smooth" });
+                      scrollIntoViewWithMotionPreference(contact);
                     }}
                     className="text-xs font-medium text-gold hover:text-gold-light flex items-center gap-1.5 transition-colors"
                     style={{ fontFamily: "'Space Grotesk', sans-serif" }}

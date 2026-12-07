@@ -1,5 +1,6 @@
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import { ArrowUpRight } from "lucide-react";
+import { scrollIntoViewWithMotionPreference } from "@/lib/utils";
 
 const projects = [
   {
@@ -161,7 +162,7 @@ const ProjectCard = ({
           <button
             onClick={() => {
               const contact = document.querySelector("#contact");
-              if (contact) contact.scrollIntoView({ behavior: "smooth" });
+              scrollIntoViewWithMotionPreference(contact);
             }}
             className="flex items-center gap-2 text-sm text-gold hover:text-gold-light transition-colors"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}>

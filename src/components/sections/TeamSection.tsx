@@ -1,6 +1,7 @@
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { scrollIntoViewWithMotionPreference } from "@/lib/utils";
 
 const TeamSection = () => {
   const navigate = useNavigate();
@@ -50,7 +51,7 @@ const TeamSection = () => {
             <button
               onClick={() => {
                 const contact = document.querySelector("#contact");
-                if (contact) contact.scrollIntoView({ behavior: "smooth" });
+                scrollIntoViewWithMotionPreference(contact);
               }}
               className="btn-secondary"
             >
