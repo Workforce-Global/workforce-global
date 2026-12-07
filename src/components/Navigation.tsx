@@ -187,16 +187,15 @@ const Navigation = () => {
 
         {/* Mobile Menu */}
         <div
-          className={`lg:hidden overflow-hidden transition-all duration-400 ${menuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
+          className={`lg:hidden overflow-hidden bg-background/95 backdrop-blur-xl transition-all duration-400 ${menuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
             }`}
-          style={{ background: "rgba(11, 11, 11, 0.97)", backdropFilter: "blur(20px)" }}
         >
-          <div className="px-6 py-6 space-y-1 border-t border-white/5">
+          <div className="px-6 py-6 space-y-1 border-t border-border/60">
             {navItems.map((item) => (
               <button
                 key={item.label}
                 onClick={() => scrollToSection(item.href)}
-                className="w-full text-left py-3 px-2 text-base text-muted-foreground hover:text-gold border-b border-white/5 transition-colors"
+                className="w-full text-left py-3 px-2 text-base text-foreground/80 hover:text-foreground hover:bg-accent/10 border-b border-border/50 transition-colors"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 {item.label}
