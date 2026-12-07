@@ -7,6 +7,7 @@ import {
 
 const services = [
   {
+    id: "build-create",
     icon: Code2,
     category: "Build & Create",
     description:
@@ -15,6 +16,7 @@ const services = [
     accent: "#C6A15B",
   },
   {
+    id: "solve-challenges",
     icon: ShoppingCart,
     category: "Solve Challenges",
     description:
@@ -23,6 +25,7 @@ const services = [
     accent: "#C6A15B",
   },
   {
+    id: "explore-technology",
     icon: Cpu,
     category: "Explore Technology",
     description:
@@ -31,6 +34,7 @@ const services = [
     accent: "#C6A15B",
   },
   {
+    id: "mentorship-community",
     icon: Lightbulb,
     category: "Mentorship & Community",
     description:
@@ -98,6 +102,7 @@ const ServicesSection = () => {
             return (
               <div
                 key={service.category}
+                id={service.id}
                 className={`card-premium group cursor-default ${gridVisible ? "reveal visible" : "reveal"}`}
                 style={{ transitionDelay: `${i * 100}ms` }}
                 onMouseEnter={() => setHoveredCard(i)}

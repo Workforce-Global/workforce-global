@@ -9,7 +9,12 @@ const navItems = [
   {
     label: "Learn",
     href: "#services",
-    sub: ["Learning Tracks", "Challenges", "Mentorship", "Community"],
+    sub: [
+      { label: "Build & Create", href: "#build-create" },
+      { label: "Solve Challenges", href: "#solve-challenges" },
+      { label: "Explore Technology", href: "#explore-technology" },
+      { label: "Mentorship & Community", href: "#mentorship-community" },
+    ],
   },
   { label: "Opportunities", href: "#projects" },
   { label: "Team", href: "/team" },
@@ -137,14 +142,14 @@ const Navigation = () => {
                   </button>
                   {item.sub && activeDropdown === item.label && (
                     <div className="absolute top-full left-0 mt-3 w-52 glass-panel rounded-2xl py-2 shadow-premium-lg border border-white/8">
-                      {item.sub.map((s) => (
+                      {item.sub.map((subItem) => (
                         <button
-                          key={s}
-                          onClick={() => scrollToSection(item.href)}
+                          key={subItem.href}
+                          onClick={() => scrollToSection(subItem.href)}
                           className="w-full text-left px-4 py-2.5 text-sm text-muted-foreground hover:text-gold hover:bg-white/5 transition-colors"
                           style={{ fontFamily: "'Inter', sans-serif" }}
                         >
-                          {s}
+                          {subItem.label}
                         </button>
                       ))}
                     </div>
